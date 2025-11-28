@@ -1,10 +1,32 @@
-import React, { useState } from 'react';
-import { Menu, Satellite, Globe, Cpu, Users } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Menu, Satellite, Globe, Cpu, Users, Maximize, Minimize } from 'lucide-react';
 import QuizModal from './components/QuizModal';
 import FloatingButton from './components/FloatingButton';
 
 function App() {
   const [isQuizOpen, setIsQuizOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.error(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  };
 
   return (
     <div className="min-h-screen font-sans text-white selection:bg-sirius-orange selection:text-white flex flex-col">
@@ -25,13 +47,26 @@ function App() {
               </div>
             </div>
             <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-8">
+              <div className="ml-10 flex items-baseline space-x-8 items-center">
                 <a href="#home" className="hover:text-sirius-orange transition px-3 py-2 rounded-md font-bold text-sm uppercase">Início</a>
                 <a href="#about" className="hover:text-sirius-orange transition px-3 py-2 rounded-md font-bold text-sm uppercase">Equipe</a>
                 <a href="#projects" className="hover:text-sirius-orange transition px-3 py-2 rounded-md font-bold text-sm uppercase">Projetos</a>
+                <button 
+                  onClick={toggleFullscreen}
+                  className="hover:text-sirius-orange transition p-2 rounded-full hover:bg-white/5"
+                  title={isFullscreen ? "Sair da Tela Cheia" : "Tela Cheia"}
+                >
+                  {isFullscreen ? <Minimize size={20} /> : <Maximize size={20} />}
+                </button>
               </div>
             </div>
-            <div className="md:hidden">
+            <div className="md:hidden flex items-center gap-4">
+              <button 
+                onClick={toggleFullscreen}
+                className="text-white hover:text-sirius-orange p-1"
+              >
+                 {isFullscreen ? <Minimize size={24} /> : <Maximize size={24} />}
+              </button>
               <button className="text-white hover:text-sirius-orange">
                 <Menu size={28} />
               </button>
