@@ -82,17 +82,20 @@ function App() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-[80px] -z-10"></div>
         
         {/* Giant Centered Logo Group */}
-        <div className="relative z-10 p-8 transform hover:scale-105 transition duration-1000 ease-in-out cursor-default flex flex-col items-center">
+        <div className="relative z-10 p-8 transform transition duration-1000 ease-in-out cursor-default flex flex-col items-center">
             
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
                 <img 
                     src="https://i.imgur.com/8EAxfYk.png" 
                     alt="Sirius Sat Huge Logo" 
-                    className="w-full max-w-xs md:max-w-2xl h-auto drop-shadow-2xl"
+                    className="w-full max-w-xs md:max-w-2xl h-auto drop-shadow-2xl animate-float"
                 />
                 
                 {/* QR Code - Smaller and side-by-side on desktop */}
-                <div className="flex flex-col items-center">
+                <div 
+                  className="flex flex-col items-center animate-float"
+                  style={{ animationDelay: '1.5s' }}
+                >
                     <img 
                         src="https://i.imgur.com/caHbcTw.png" 
                         alt="QR Code" 
